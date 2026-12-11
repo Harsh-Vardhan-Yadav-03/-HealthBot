@@ -1,0 +1,46 @@
+.env
+config.env
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.py[cod]
+.vscode/
+frontend/playwright-report/
+frontend/test-results/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+config.env
+config.env.*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Node
+node_modules/
+dist/
+coverage/
+
+# Test reports
+playwright-report/
+test-results/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated validation reports
+frontend/.tsupgrader/
