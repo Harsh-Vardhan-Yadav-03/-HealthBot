@@ -10,7 +10,7 @@ def test_search_creates_tavily_tool_with_configured_options(tavily_client):
     service.search("Diabetes")
 
     factory.assert_called_once_with(
-        max_results=10,
+        max_results=6,
         search_depth="advanced",
         include_answer=False,
         include_raw_content=False,

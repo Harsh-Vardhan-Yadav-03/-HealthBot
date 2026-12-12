@@ -97,7 +97,7 @@ class TavilyService:
 
         if self.tool is None:
             self.tool = TavilySearchResults(
-                max_results=10,
+                max_results=6,
                 search_depth="advanced",
                 include_answer=False,
                 include_raw_content=False,
