@@ -1,3 +1,4 @@
+
 import os
 from pathlib import Path
 
@@ -18,12 +19,23 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# CORS configuration for local development and Vercel deployment
+frontend_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+configured_origins = os.getenv("CORS_ORIGINS", "")
+
+frontend_origins.extend(
+    origin.strip().rstrip("/")
+    for origin in configured_origins.split(",")
+    if origin.strip()
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=frontend_origins,
     allow_credentials=False,
     allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
