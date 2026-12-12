@@ -110,10 +110,25 @@ class TavilyService:
             "Mayo Clinic NIH MedlinePlus NHS WHO CDC"
         )
 
+        
         response = self.tool.invoke({
             "query": query,
             "include_domains": _SEARCH_DOMAINS,
         })
+
+        # Temporary debugging: inspect Tavily's response in Vercel logs.
+        print("TAVILY RESPONSE TYPE:", type(response))
+        print("TAVILY RESPONSE:", response)
+
+        # The new TavilySearch integration returns a dictionary.
+        # Keep list support for compatibility with existing mocks.
+        if isinstance(response, dict):
+            results = response.get("results", [])
+        elif isinstance(response, list):
+            results = response
+        else:
+            return []
+
 
         # The new TavilySearch integration returns a dictionary.
         # Keep list support for compatibility with existing mocks.
