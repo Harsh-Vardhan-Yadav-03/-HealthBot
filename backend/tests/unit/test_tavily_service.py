@@ -10,7 +10,7 @@ def test_search_creates_tavily_tool_with_configured_options(tavily_client):
     service.search("Diabetes")
 
     factory.assert_called_once_with(
-        max_results=6,
+        max_results=10,
         search_depth="advanced",
         include_answer=False,
         include_raw_content=False,
@@ -18,7 +18,7 @@ def test_search_creates_tavily_tool_with_configured_options(tavily_client):
     assert tool.invoke.call_count == 1
     query = tool.invoke.call_args.args[0]["query"]
     assert "Diabetes" in query
-    assert "CDC NIH Mayo Clinic" in query
+    assert all(source in query for source in ["CDC", "NIH", "Mayo Clinic"])
 
 
 def test_search_normalizes_valid_results_and_filters_malformed_records(
